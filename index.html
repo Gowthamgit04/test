@@ -646,6 +646,153 @@
             max-width: 100%;
         }
 
+        /* Research Areas Section */
+        .research-areas-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 28px;
+        }
+
+        .research-area-card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 24px 16px 20px;
+            text-align: center;
+            border: 1px solid #e8ecf1;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+        }
+
+        .research-area-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            border-radius: 14px 14px 0 0;
+            transition: height 0.4s ease;
+        }
+
+        .research-area-card:nth-child(1)::before { background: linear-gradient(135deg, #3498db, #2ecc71); }
+        .research-area-card:nth-child(2)::before { background: linear-gradient(135deg, #e74c3c, #f39c12); }
+        .research-area-card:nth-child(3)::before { background: linear-gradient(135deg, #9b59b6, #3498db); }
+        .research-area-card:nth-child(4)::before { background: linear-gradient(135deg, #1abc9c, #2980b9); }
+
+        .research-area-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 32px rgba(52, 152, 219, 0.15);
+            border-color: #c0d6e8;
+        }
+
+        .research-area-card:hover::before {
+            height: 6px;
+        }
+
+        .research-area-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 1.8rem;
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+            transition: transform 0.3s ease;
+        }
+
+        .research-area-card:hover .research-area-icon {
+            transform: scale(1.08);
+        }
+
+        .research-area-icon.icon-ophthalmology { background: linear-gradient(135deg, #3498db, #2ecc71); }
+        .research-area-icon.icon-radiotherapy { background: linear-gradient(135deg, #e74c3c, #f39c12); }
+        .research-area-icon.icon-neurology { background: linear-gradient(135deg, #9b59b6, #3498db); }
+        .research-area-icon.icon-decision { background: linear-gradient(135deg, #1abc9c, #2980b9); }
+
+        .research-area-img-wrap {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 14px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .research-area-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.35);
+            display: block;
+        }
+
+        .research-area-card:hover .research-area-img-wrap {
+            transform: scale(1.06);
+            box-shadow: 0 5px 18px rgba(52, 152, 219, 0.25);
+        }
+
+        .research-area-card h3 {
+            font-family: 'Source Serif 4', 'Georgia', serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #1a2d42;
+            margin-bottom: 8px;
+            letter-spacing: 0.2px;
+        }
+
+        .research-area-card p {
+            font-size: 0.82rem;
+            color: #7f8c8d;
+            line-height: 1.55;
+        }
+
+        .research-area-list {
+            list-style: disc;
+            text-align: left;
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        .research-area-list li {
+            font-size: 0.78rem;
+            color: #5a6a7a;
+            line-height: 1.7;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 850px) {
+            .research-areas-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .research-areas-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .research-area-card {
+                padding: 18px 12px 16px;
+            }
+            .research-area-icon {
+                width: 56px;
+                height: 56px;
+                font-size: 1.4rem;
+            }
+            .research-area-card h3 {
+                font-size: 0.9rem;
+            }
+        }
+
         .funding-grid {
             display: flex;
             flex-wrap: wrap;
@@ -975,6 +1122,60 @@
         <div class="container">
 
 
+            <section>
+                <h2 class="section-title">Research Areas</h2>
+                <div class="research-areas-grid">
+                    <div class="research-area-card">
+                        <div class="research-area-img-wrap">
+                            <img src="research_ophthalmology.jpg" alt="AI in Ophthalmology">
+                        </div>
+                        <h3>AI in Ophthalmology</h3>
+                        <ul class="research-area-list">
+                            <li>Medical Imaging</li>
+                            <li>Multimodal Diagnostics</li>
+                            <li>Retinal Disease Analysis</li>
+                            <li>Ophthalmic Biomarkers</li>
+                        </ul>
+                    </div>
+                    <div class="research-area-card">
+                        <div class="research-area-icon icon-radiotherapy">
+                            <i class="fas fa-radiation"></i>
+                        </div>
+                        <h3>AI in Radiotherapy</h3>
+                        <ul class="research-area-list">
+                            <li>Treatment Planning</li>
+                            <li>Dose Prediction</li>
+                            <li>Treatment Optimization</li>
+                            <li>Clinical Decision Support</li>
+                        </ul>
+                    </div>
+                    <div class="research-area-card">
+                        <div class="research-area-img-wrap">
+                            <img src="research_epilepsy.jpg" alt="AI in Neurology">
+                        </div>
+                        <h3>AI in Neurology</h3>
+                        <ul class="research-area-list">
+                            <li>EEG Analysis</li>
+                            <li>Epilepsy Detection</li>
+                            <li>Seizure Analysis</li>
+                            <li>Neurodiagnostics</li>
+                        </ul>
+                    </div>
+                    <div class="research-area-card">
+                        <div class="research-area-icon icon-decision">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <h3>Decision Intelligence</h3>
+                        <ul class="research-area-list">
+                            <li>Multi-Criteria Decision Making</li>
+                            <li>Classification</li>
+                            <li>Data Fusion</li>
+                            <li>Aggregation</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
             <section style="border-bottom: none;">
                 <h2 class="section-title">Funding Agencies</h2>
                 <div class="funding-grid">
@@ -1079,7 +1280,7 @@
                             <img src="madhurima.JPG" class="collaborator-photo">
                         </div>
                         <span class="collaborator-name">Madhurima Majumdar</span>
-                        <span class="collaborator-affiliation">Co-PI: Dr. Subhamoy Mandal</span>
+                        <span class="collaborator-affiliation">PI: Dr. Subhamoy Mandal</span>
                     </div>
                 </div>
             </section>
