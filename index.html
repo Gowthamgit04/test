@@ -56,6 +56,12 @@
             padding: 0 20px;
         }
 
+        .nav-brand-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
         .nav-brand-link {
             text-decoration: none !important;
             color: #ffffff !important;
@@ -74,6 +80,26 @@
             text-transform: uppercase;
             cursor: pointer;
             padding: 15px 0;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+            font-size: 1.25rem;
+            cursor: pointer;
+            padding: 7px 12px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .mobile-menu-toggle:hover,
+        .mobile-menu-toggle:focus {
+            background: rgba(52, 152, 219, 0.25);
+            border-color: #64b5f6;
+            color: #64b5f6;
         }
 
         .nav-buttons {
@@ -662,13 +688,12 @@
         .research-area-card {
             background: #ffffff;
             border-radius: 14px;
-            padding: 24px 16px 20px;
+            padding: 24px 18px 20px;
             text-align: center;
             border: 1px solid #e8ecf1;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
             transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             position: relative;
-            overflow: hidden;
             cursor: default;
         }
 
@@ -749,7 +774,7 @@
             font-size: 1.05rem;
             font-weight: 600;
             color: #1a2d42;
-            margin-bottom: 8px;
+            margin-bottom: 12px;
             letter-spacing: 0.2px;
         }
 
@@ -763,15 +788,17 @@
             list-style: disc;
             text-align: left;
             padding-left: 20px;
-            margin: 0;
+            margin: 0 auto;
             display: inline-block;
+            max-width: 100%;
         }
 
         .research-area-list li {
-            font-size: 0.78rem;
+            font-size: 0.82rem;
             color: #5a6a7a;
             line-height: 1.7;
-            white-space: nowrap;
+            white-space: normal;
+            word-break: normal;
         }
 
         .funding-grid {
@@ -982,27 +1009,76 @@
         }
 
         /* Responsive navigation & layout */
-        @media (max-width: 900px) {
+        @media (max-width: 850px) {
             .tab-container {
                 flex-direction: column;
-                padding: 10px 16px;
+                padding: 0 16px;
+                width: 100%;
+            }
+
+            .nav-brand-wrap {
+                width: 100%;
+                padding: 10px 0;
             }
 
             .nav-brand {
-                padding: 6px 0 10px 0;
+                padding: 0;
+                font-size: 1.1rem;
+            }
+
+            .mobile-menu-toggle {
+                display: flex;
             }
 
             .nav-buttons {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
+                display: none;
+                flex-direction: column;
                 width: 100%;
-                gap: 4px;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                padding: 8px 0 14px;
+                gap: 2px;
+            }
+
+            .nav-buttons.show {
+                display: flex;
+                animation: slideDownMenu 0.25s ease-out forwards;
+            }
+
+            @keyframes slideDownMenu {
+                from {
+                    opacity: 0;
+                    transform: translateY(-8px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
             }
 
             .tab-button {
-                padding: 10px 12px;
-                font-size: 0.88rem;
+                width: 100%;
+                text-align: left;
+                padding: 12px 14px;
+                font-size: 0.92rem;
+                border-radius: 8px;
+            }
+
+            .tab-button::after {
+                display: none;
+            }
+
+            .tab-button:hover {
+                background-color: rgba(52, 152, 219, 0.2);
+                color: #64b5f6;
+                padding-left: 18px;
+            }
+
+            .tab-button.active {
+                background-color: rgba(52, 152, 219, 0.35);
+                color: #ffffff;
+                font-weight: 600;
+                padding-left: 18px;
+                border-left: 3px solid #64b5f6;
             }
 
             .research-areas-grid {
@@ -1182,18 +1258,23 @@
 
     <nav class="navbar">
         <div class="tab-container">
-            <a href="javascript:void(0)" class="nav-brand-link" onclick="showHome(event)">
-                <div class="nav-brand">Debashree Guha</div>
-            </a>
+            <div class="nav-brand-wrap">
+                <a href="javascript:void(0)" class="nav-brand-link" onclick="showHome(event); closeMobileMenu();">
+                    <div class="nav-brand">Debashree Guha</div>
+                </a>
+                <button class="mobile-menu-toggle" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Navigation Menu">
+                    <i class="fas fa-bars" id="menu-icon"></i>
+                </button>
+            </div>
 
-            <div class="nav-buttons">
-                <button class="tab-button active" id="btn-home" onclick="showHome(event)">Home</button>
-                <button class="tab-button" id="btn-team" onclick="openTab(event, 'team')">Team</button>
-                <button class="tab-button" id="btn-projects" onclick="openTab(event, 'projects')">Projects</button>
+            <div class="nav-buttons" id="nav-menu">
+                <button class="tab-button active" id="btn-home" onclick="showHome(event); closeMobileMenu();">Home</button>
+                <button class="tab-button" id="btn-team" onclick="openTab(event, 'team'); closeMobileMenu();">Team</button>
+                <button class="tab-button" id="btn-projects" onclick="openTab(event, 'projects'); closeMobileMenu();">Projects</button>
                 <button class="tab-button" id="btn-publications"
-                    onclick="openTab(event, 'publications')">Publications</button>
-                <button class="tab-button" id="btn-pictures" onclick="openTab(event, 'pictures')">Pictures</button>
-                <button class="tab-button" id="btn-news" onclick="openTab(event, 'news')">News & Events</button>
+                    onclick="openTab(event, 'publications'); closeMobileMenu();">Publications</button>
+                <button class="tab-button" id="btn-pictures" onclick="openTab(event, 'pictures'); closeMobileMenu();">Pictures</button>
+                <button class="tab-button" id="btn-news" onclick="openTab(event, 'news'); closeMobileMenu();">News & Events</button>
             </div>
         </div>
     </nav>
@@ -1236,8 +1317,8 @@
                         </ul>
                     </div>
                     <div class="research-area-card">
-                        <div class="research-area-icon icon-radiotherapy">
-                            <i class="fas fa-radiation"></i>
+                        <div class="research-area-img-wrap">
+                            <img src="research_radiotherapy.png" alt="AI in Radiotherapy">
                         </div>
                         <h3>AI in Radiotherapy</h3>
                         <ul class="research-area-list">
@@ -1414,6 +1495,12 @@
                         </div>
                         <span class="collaborator-name">Prayoj</span>
                         <!-- <span class="collaborator-affiliation">Machine Learning in Medical Decision Making</span> -->
+                    </div>
+                    <div class="collaborator-container">
+                        <div class="birthday-wrap" id="bday-anshumaan">
+                            <img src="anshumaan.jpg" class="collaborator-photo">
+                        </div>
+                        <span class="collaborator-name">Anshumaan Maharana</span>
                     </div>
 
                     <!-- <div class="collaborator-container">
@@ -1684,7 +1771,6 @@
             <section>
                 <h2 class="section-title">Journals</h2>
 
-                <span class="date">2026</span>
                 <div class="item">
                     <p>Gupta, Pragya, Sanchita Mondal, Aishwaryaprajna, <strong>Debashree Guha</strong>, and Debjani
                         Chakraborty. "Ranking Feature Importance Objectives for Explainable Classification." <em>IEEE
@@ -1710,7 +1796,6 @@
                             Science</em> (2026): 1-22.</p>
                 </div>
 
-                <span class="date">2025</span>
                 <div class="item">
                     <p>Guria, Soumita, Bapi Dutta, <strong>Debashree Guha</strong>, and Luis Martínez. "MULTIMOORA-Sort:
                         A multi-criteria sorting framework integrating criteria interactions, explanations, and
@@ -1736,7 +1821,6 @@
                         <em>ecancermedicalscience</em> 19 (2025): 1862.</p>
                 </div>
 
-                <span class="date">2024</span>
                 <div class="item">
                     <p>Reddy, Gowtham N., Swati Rani Hait, <strong>Debashree Guha</strong>, and Manjunatha Mahadevappa.
                         "Classification of epileptic EEG signals with the utilization of Bonferroni mean based fuzzy
@@ -1749,14 +1833,12 @@
                         2022." <em>Indian Journal of Medical Microbiology</em> 51 (2024): 100657.</p>
                 </div>
 
-                <span class="date">2023</span>
                 <div class="item">
                     <p>Debnath, Chandrima, Pragya Gupta, and <strong>Debashree Guha</strong>. "Evolutionary ensembles
                         based on prioritized aggregation operator." <em>Soft Computing</em> 27.24 (2023): 18469-18488.
                     </p>
                 </div>
 
-                <span class="date">2022</span>
                 <div class="item">
                     <p>Hait, Swati Rani, <strong>Debashree Guha</strong>, and Debjani Chakraborty. "Improved Bonferroni
                         mean operator to apprehend graph based data interconnections with application to the Hacker
@@ -1773,7 +1855,6 @@
                         detection." <em>Information Fusion</em> 80 (2022): 226-240.</p>
                 </div>
 
-                <span class="date">2020</span>
                 <div class="item">
                     <p>Das, Satyajit, <strong>Debashree Guha</strong>, Bapi Dutta, and Luis Martínez. "SMAA-QUALIFLEX
                         methodology to handle multicriteria decision-making problems based on q-rung fuzzy set with
@@ -1791,14 +1872,12 @@
                         <em>International Journal of Intelligent Systems</em> 35.5 (2020): 891-919.</p>
                 </div>
 
-                <span class="date">2017</span>
                 <div class="item">
                     <p>Dutta, Bapi, <strong>Debashree Guha</strong>, Debjani Chakraborty, and Radko Mesiar. "Family of
                         harmonic aggregation operators under intuitionistic fuzzy environment." <em>Scientia
                             Iranica</em> 24.6 (2017): 3308-3323.</p>
                 </div>
 
-                <span class="date">2016</span>
                 <div class="item">
                     <p>Banerjee, Debasmita, <strong>Debashree Guha</strong>, and Bapi Dutta. "Extended Bonferroni mean
                         under intuitionistic fuzzy environment based on a strict t-conorm." <em>IEEE Transactions on
@@ -1815,7 +1894,6 @@
                             Engineering</em> 8.1 (2016): 41-74.</p>
                 </div>
 
-                <span class="date">2015</span>
                 <div class="item">
                     <p>Das, Satyajit, <strong>Debashree Guha</strong>, Bapi Dutta, and Debjani Chakraborty. "Power
                         harmonic aggregation operator with trapezoidal intuitionistic fuzzy numbers for solving MAGDM
@@ -1832,21 +1910,18 @@
                         8.5 (2015): 977-991.</p>
                 </div>
 
-                <span class="date">2014</span>
                 <div class="item">
                     <p>Dutta, Bapi, <strong>Debashree Guha</strong>, and Radko Mesiar. "A Model Based on Linguistic
                         2-Tuples for Dealing With Heterogeneous Relationship Among Attributes in Multi-expert Decision
                         Making." <em>IEEE Transactions on Fuzzy Systems</em> 23.5 (2014): 1817-1831.</p>
                 </div>
 
-                <span class="date">2011</span>
                 <div class="item">
                     <p><strong>Guha, Debashree</strong>, and Debjani Chakraborty. "Fuzzy multi attribute group decision
                         making method to achieve consensus under the consideration of degrees of confidence of experts'
                         opinions." <em>Computers &amp; Industrial Engineering</em> 60.4 (2011): 493-504.</p>
                 </div>
 
-                <span class="date">2010</span>
                 <div class="item">
                     <p><strong>Guha, Debashree</strong>, and Debjani Chakraborty. "A new approach to fuzzy distance
                         measure and similarity measure between two generalized fuzzy numbers." <em>Applied Soft
@@ -1863,7 +1938,6 @@
             <section style="border-bottom: none;">
                 <h2 class="section-title">Conferences</h2>
 
-                <span class="date">2025</span>
                 <div class="item">
                     <p>Reddy, Gowtham N., Aneek Adhya, Manjunatha Mahadevappa, and <strong>Debashree Guha</strong>. "An
                         Efficient 1D CNN Architecture for Multi-Channel EEG Seizure Detection." <em>2025 47th Annual
@@ -1877,7 +1951,6 @@
                             2025)</em>, Lecture Notes in Computer Science (LNCS 16239), Springer, 2025.</p>
                 </div>
 
-                <span class="date">2024</span>
                 <div class="item">
                     <p>Gupta, Pragya, Vishal Raval, Subhamoy Mandal, <strong>Debashree Guha</strong>, and Debjani
                         Chakraborty. "Multiscale Color Guided Attention Ensemble Classifier for Age-Related Macular
@@ -1915,12 +1988,11 @@
                         IEEE, 2024.</p>
                 </div>
 
-                <span class="date">2023</span>
                 <div class="item">
                     <p>Debnath, Chandrima, Pragya Gupta, and <strong>Debashree Guha</strong>. "Multi-criteria
                         Decision-Making Based Classifier Ensemble by Using Prioritized Aggregation Operator." <em>10th
                             International Conference on Pattern Recognition and Machine Intelligence (PReMI 2023)</em>,
-                        Lecture Notes in Computer Science (LNCS 14301), Springer, 2023.</p>
+                            Lecture Notes in Computer Science (LNCS 14301), Springer, 2023.</p>
                 </div>
                 <div class="item">
                     <p>Reddy, Gowtham N., <strong>Debashree Guha</strong>, Aneek Adhya, and Manjunatha Mahadevappa.
@@ -1935,7 +2007,6 @@
                             IEEE Engineering in Medicine and Biology Society (EMBC)</em>. IEEE, 2023.</p>
                 </div>
 
-                <span class="date">2019</span>
                 <div class="item">
                     <p>Das, Satyajit, <strong>Debashree Guha</strong>, and Bapi Dutta. "Implementation of Stochastic
                         Multiobjective Acceptability Analysis in Combined MCHP-QUALIFLEX Method to Handle Multi-criteria
@@ -1943,14 +2014,12 @@
                             Applications (FCTA 2019)</em>. SciTePress, 2019.</p>
                 </div>
 
-                <span class="date">2016</span>
                 <div class="item">
                     <p>Banerjee, Debasmita, and <strong>Debashree Guha</strong>. "Attribute Weight Computation in a
                         Decision Making Problem by Particle Swarm Optimization." <em>International Conference on Swarm,
                             Evolutionary, and Memetic Computing (SEMCCO 2016)</em>. Springer, 2016.</p>
                 </div>
 
-                <span class="date">2015</span>
                 <div class="item">
                     <p>Dutta, Bapi, <strong>Debashree Guha</strong>, and Radko Mesiar. "Generalized Hesitant Fuzzy
                         Information Fusion Using Extended Partitioned Bonferroni Mean Operator with Application in
@@ -1959,14 +2028,12 @@
                         Atlantis Press, 2015.</p>
                 </div>
 
-                <span class="date">2013</span>
                 <div class="item">
                     <p>Dutta, Bapi, and <strong>Debashree Guha</strong>. "Trapezoidal Intuitionistic Fuzzy Bonferroni
                         Means and Its Application in Multi-attribute Decision Making." <em>2013 IEEE International
                             Conference on Fuzzy Systems (FUZZ-IEEE)</em>. IEEE, 2013.</p>
                 </div>
 
-                <span class="date">2012</span>
                 <div class="item">
                     <p><strong>Guha, Debashree</strong>, and Debjani Chakraborty. "Multi-objective Optimization Problem
                         Under Fuzzy Rule Constraints Using Particle Swarm Optimization." <em>Swarm, Evolutionary, and
@@ -1974,7 +2041,6 @@
                         Springer, 2012.</p>
                 </div>
 
-                <span class="date">2011</span>
                 <div class="item">
                     <p><strong>Guha, Debashree</strong>, and Debjani Chakraborty. "Multi-objective Optimization Based on
                         Fuzzy If-Then Rules." <em>Swarm, Evolutionary, and Memetic Computing (SEMCCO 2011)</em>, Lecture
@@ -2251,6 +2317,33 @@
             }
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            var menu = document.getElementById('nav-menu');
+            var icon = document.getElementById('menu-icon');
+            if (menu) {
+                menu.classList.toggle('show');
+                if (menu.classList.contains('show')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            }
+        }
+
+        function closeMobileMenu() {
+            var menu = document.getElementById('nav-menu');
+            var icon = document.getElementById('menu-icon');
+            if (menu && menu.classList.contains('show')) {
+                menu.classList.remove('show');
+                if (icon) {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            }
         }
 
         function applyAutoFlicker() {
